@@ -1,0 +1,20 @@
+@use 'variaveis' as v;
+
+@mixin botao-padrao($bg-color: v.$cor-primaria, $hover-color: v.$cor-secundaria) {
+  padding: v.$espacamento-pequeno;
+  background-color: $bg-color;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: $hover-color;
+  }
+}
+
+@mixin espacamento-secao {
+  margin-bottom: v.$espacamento-xgrande;
+}

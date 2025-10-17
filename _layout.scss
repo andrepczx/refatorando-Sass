@@ -1,0 +1,46 @@
+@use 'variaveis' as v;
+
+.layout {
+  display: grid;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+.header {
+  grid-area: header;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: v.$espacamento-pequeno v.$espacamento-xgrande;
+  background-color: v.$cor-branco;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  &__logo {
+    width: 7rem;
+    height: auto;
+  }
+}
+
+.main {
+  grid-area: main;
+  padding: v.$espacamento-xgrande v.$espacamento-grande;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer {
+  grid-area: footer;
+  background-color: #f0f0f0;
+  text-align: center;
+  padding: v.$espacamento-medio;
+
+  &__text {
+    color: #666;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,70 @@
+@use 'variaveis' as v;
+@use 'mixins' as m;
+
+.nav {
+  &__list {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  &__link {
+    text-decoration: none;
+    color: #222;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: v.$cor-primaria;
+    }
+  }
+}
+
+.section {
+  margin-bottom: v.$espacamento-xgrande;
+
+  &__title {
+    font-size: 2rem;
+    margin-bottom: v.$espacamento-medio;
+    color: #444;
+  }
+
+  &__text {
+    font-size: 1.1rem;
+  }
+}
+
+.servicos {
+  &__lista {
+    list-style: none;
+    padding: 0;
+    margin-top: v.$espacamento-medio;
+  }
+
+  &__item::before {
+    content: "✓ ";
+    color: v.$cor-primaria;
+    margin-right: 0.3rem;
+  }
+}
+
+.form {
+  display: grid;
+  gap: v.$espacamento-medio;
+  max-width: 400px;
+  margin: v.$espacamento-grande auto 0;
+
+  &__input,
+  &__textarea {
+    padding: v.$espacamento-pequeno;
+    font-size: 1rem;
+    width: 100%;
+    border: 1px solid v.$cor-borda;
+    border-radius: 5px;
+  }
+
+  &__button {
+    @include m.botao-padrao;
+  }
+}
